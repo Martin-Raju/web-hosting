@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Canvas Drawing</title>
+</head>
+<body>
+  <h2>Smiley Face using HTML Canvas</h2>
+  <canvas id="myCanvas" width="300" height="300" style="border:1px solid #000000;"></canvas>
+
+  <script>
+    const canvas = document.getElementById('myCanvas');
+    const ctx = canvas.getContext('2d');
+
+    // Draw face
+    ctx.beginPath();
+    ctx.arc(150, 150, 100, 0, Math.PI * 2, true); // Outer circle
+    ctx.fillStyle = "yellow";
+    ctx.fill();
+    ctx.stroke();
+
+    // Draw eyes
+    ctx.beginPath();
+    ctx.arc(110, 120, 15, 0, Math.PI * 2, true); // Left eye
+    ctx.arc(190, 120, 15, 0, Math.PI * 2, true); // Right eye
+    ctx.fillStyle = "black";
+    ctx.fill();
+
+    // Draw smile
+    ctx.beginPath();
+    ctx.arc(150, 160, 60, 0, Math.PI, false); // Mouth (smile)
+    ctx.stroke();
+  </script>
+</body>
+</html>
